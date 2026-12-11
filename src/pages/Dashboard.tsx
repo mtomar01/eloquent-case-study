@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card } from '../components/Card';
 import type { Client } from '../data';
@@ -42,6 +43,7 @@ function StatusBadge({ status }: { status: Client['status'] }) {
 
 export function Dashboard() {
   const { clients, transactions } = useStore();
+  const navigate = useNavigate();
   const [page, setPage] = useState(1);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const tableBody = useRef<HTMLTableSectionElement>(null);
@@ -104,7 +106,11 @@ export function Dashboard() {
                   {visibleClients.map((client) => {
                     const stats = getClientStats(client, transactions);
                     return (
-                      <tr key={client.id} className="hover:bg-gray-50/50 transition-colors cursor-pointer group">
+                      <tr
+                        key={client.id}
+                        onClick={() => navigate(`/user/${client.id}`)}
+                        className="hover:bg-gray-50/50 transition-colors cursor-pointer group"
+                      >
                         <td className="px-6 py-4">
                           <div className="font-medium text-gray-900">{client.name}</div>
                           <div className="text-xs text-gray-400">{client.email}</div>

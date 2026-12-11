@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { KeyMetrics } from './components/KeyMetrics';
+import { ClientDetail } from './pages/ClientDetail';
 import { Dashboard } from './pages/Dashboard';
 import { StoreProvider } from './store';
 
@@ -16,6 +17,7 @@ export default function App() {
             <div className="max-w-[1100px] mx-auto">
               <Routes>
                 <Route path="/" element={<Dashboard />} />
+                <Route path="/user/:id" element={<ClientDetail />} />
               </Routes>
             </div>
           </main>
